@@ -1,0 +1,22 @@
+{
+  "name": "autoservis-dmitrovic",
+  "version": "1.0.0",
+  "description": "Marketing website for Autoservis DMITROVI\u0106 \u017dD, Sremski Karlovci",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://origin.cursor.com/git/uros-perkovic/tmp-b27f0a3700756da6.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "vite": "^6.4.6"
+  },
+  "private": true,
+  "type": "module"
+}
