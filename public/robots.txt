@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://igorinvestgroup.github.io/as-dmitrovic-website/sitemap.xml
