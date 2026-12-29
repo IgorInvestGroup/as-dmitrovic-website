@@ -31,9 +31,9 @@ Sajt je statički. Posle `npm run build` objavljuje se sadržaj foldera `dist`.
 
 **Netlify:** Build command: `npm run build`. Publish directory: `dist`. Fajl `netlify.toml` već sadrži ove vrednosti.
 
-**GitHub Pages:** u podešavanjima repoa uključite Pages i kao izvor izaberite GitHub Actions. Workflow `.github/workflows/pages.yml` gradi sajt i objavljuje `dist` sa grane `main`. Relativne putanje omogućavaju da sajt radi i na `https://<user>.github.io/<repo>/`.
+**GitHub Pages:** workflow `.github/workflows/pages.yml` gradi sajt i objavljuje `dist` sa grane `main`. Izvor Pages treba da bude GitHub Actions. Javna adresa: https://igorinvestgroup.github.io/as-dmitrovic-website/
 
-Posle objave ažurirajte `og:image`, `twitter:image` i canonical na punu javnu adresu sajta.
+Canonical, Open Graph i sitemap već pokazuju na tu adresu.
 
 ## Šta je namerno ostavljeno
 
