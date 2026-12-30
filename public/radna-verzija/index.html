@@ -35,7 +35,7 @@
     />
     <meta name="twitter:image" content="https://igorinvestgroup.github.io/as-dmitrovic-website/images/og.jpg" />
 
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=2" />
 
     <script type="application/ld+json">
       {
@@ -158,9 +158,13 @@
             poster="./hero-poster.jpg"
             disablepictureinpicture
             disableremoteplayback
-          ></video>
+          >
+            <source src="./hero-720.mp4?v=2" type="video/mp4" media="(max-width: 767px)" />
+            <source src="./hero-1080.mp4?v=2" type="video/mp4" />
+          </video>
           <div class="hero-tint"></div>
         </div>
+        <button class="hero-toggle" type="button" aria-label="Pauziraj pozadinski video">Pauza</button>
         <div class="wrap hero-copy">
           <p class="eyebrow">Sremski Karlovci · 4,8 ★ Google</p>
           <h1>Autoservis<br /><span class="nowrap">Dmitrović ŽD</span></h1>
@@ -573,6 +577,6 @@
       <img id="lightbox-img" alt="" />
     </dialog>
 
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./main.js?v=2"></script>
   </body>
 </html>

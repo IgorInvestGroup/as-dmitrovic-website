@@ -10,32 +10,73 @@ const lightbox = document.querySelector("#lightbox");
 const lightboxImg = document.querySelector("#lightbox-img");
 const dateInput = form?.querySelector('input[name="datum"]');
 const heroVideo = document.querySelector(".hero-video");
+const heroToggle = document.querySelector(".hero-toggle");
+const heroSection = document.querySelector(".hero");
+let heroPausedByUser = false;
+let heroRetryArmed = false;
+
+function setHeroToggle(playing) {
+  if (!heroToggle) return;
+  heroToggle.textContent = playing ? "Pauza" : "Pusti";
+  heroToggle.setAttribute("aria-label", playing ? "Pauziraj pozadinski video" : "Pusti pozadinski video");
+}
 
 function startHeroVideo() {
   if (!heroVideo) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const mobile = window.matchMedia("(max-width: 767px)").matches;
-  heroVideo.preload = mobile ? "metadata" : "auto";
+  const wanted = mobile ? "hero-720.mp4" : "hero-1080.mp4";
   heroVideo.muted = true;
   heroVideo.defaultMuted = true;
   heroVideo.playsInline = true;
   heroVideo.autoplay = true;
-  heroVideo.src = mobile ? "./hero-720.mp4" : "./hero-1080.mp4";
+  heroVideo.preload = "auto";
+  if (!heroVideo.currentSrc.includes(wanted)) {
+    heroVideo.src = `./${wanted}?v=2`;
+  }
 
-  const fadeIn = () => {
-    if (heroVideo.paused || heroVideo.readyState < 3) return;
-    heroVideo.classList.add("is-playing");
+  const showPlaying = () => {
+    if (heroPausedByUser || heroVideo.paused) return;
+    heroSection?.classList.add("is-playing");
+    setHeroToggle(true);
   };
-  const tryPlay = () => {
+
+  const armRetry = () => {
+    if (heroRetryArmed || heroPausedByUser) return;
+    heroRetryArmed = true;
+    setHeroToggle(false);
+    const retry = () => {
+      heroRetryArmed = false;
+      window.removeEventListener("scroll", retry);
+      window.removeEventListener("click", retry);
+      window.removeEventListener("mousemove", retry);
+      playHero();
+    };
+    window.addEventListener("scroll", retry, { passive: true });
+    window.addEventListener("click", retry);
+    window.addEventListener("mousemove", retry);
+  };
+
+  const playHero = () => {
+    if (heroPausedByUser) return;
+    heroVideo.muted = true;
     const play = heroVideo.play();
-    if (play) play.then(fadeIn).catch(() => {});
-    else fadeIn();
+    if (play) play.then(showPlaying).catch(armRetry);
+    else showPlaying();
   };
 
-  heroVideo.addEventListener("playing", fadeIn);
-  heroVideo.addEventListener("canplaythrough", fadeIn);
-  if (heroVideo.readyState >= 3) tryPlay();
-  else heroVideo.addEventListener("canplay", tryPlay, { once: true });
+  heroVideo.addEventListener("playing", showPlaying);
+  playHero();
+
+  heroToggle?.addEventListener("click", () => {
+    if (heroVideo.paused) {
+      heroPausedByUser = false;
+      playHero();
+    } else {
+      heroPausedByUser = true;
+      heroVideo.pause();
+      setHeroToggle(false);
+    }
+  });
 }
 
 startHeroVideo();
