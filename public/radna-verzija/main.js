@@ -14,16 +14,28 @@ const heroVideo = document.querySelector(".hero-video");
 function startHeroVideo() {
   if (!heroVideo) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const mobile = window.matchMedia("(max-width: 760px)").matches;
-  heroVideo.src = mobile ? "./hero-mobile.mp4" : "./hero.mp4";
+  const mobile = window.matchMedia("(max-width: 767px)").matches;
+  heroVideo.preload = mobile ? "metadata" : "auto";
   heroVideo.muted = true;
   heroVideo.defaultMuted = true;
   heroVideo.playsInline = true;
   heroVideo.autoplay = true;
-  const play = heroVideo.play();
-  if (play) {
-    play.then(() => heroVideo.classList.add("is-playing")).catch(() => {});
-  }
+  heroVideo.src = mobile ? "./hero-720.mp4" : "./hero-1080.mp4";
+
+  const fadeIn = () => {
+    if (heroVideo.paused || heroVideo.readyState < 3) return;
+    heroVideo.classList.add("is-playing");
+  };
+  const tryPlay = () => {
+    const play = heroVideo.play();
+    if (play) play.then(fadeIn).catch(() => {});
+    else fadeIn();
+  };
+
+  heroVideo.addEventListener("playing", fadeIn);
+  heroVideo.addEventListener("canplaythrough", fadeIn);
+  if (heroVideo.readyState >= 3) tryPlay();
+  else heroVideo.addEventListener("canplay", tryPlay, { once: true });
 }
 
 startHeroVideo();

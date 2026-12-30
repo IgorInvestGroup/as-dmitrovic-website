@@ -297,6 +297,7 @@ p { margin: 0 0 1rem; color: var(--muted); }
 .hero-video {
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.45s ease;
 }
 .hero-video.is-playing { opacity: 1; }
 .hero-tint {
@@ -724,5 +725,5 @@ p { margin: 0 0 1rem; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-video { display: none; }
+  .hero-video { display: none; transition: none; }
 }
