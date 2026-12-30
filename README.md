@@ -35,6 +35,15 @@ Sajt je statički. Posle `npm run build` objavljuje se sadržaj foldera `dist`.
 
 Canonical, Open Graph i sitemap već pokazuju na tu adresu.
 
+Tri predloga redizajna stoje pored trenutnog sajta i ne menjaju početnu stranicu:
+
+- https://igorinvestgroup.github.io/as-dmitrovic-website/varijante/
+- https://igorinvestgroup.github.io/as-dmitrovic-website/varijanta-1/
+- https://igorinvestgroup.github.io/as-dmitrovic-website/varijanta-2/
+- https://igorinvestgroup.github.io/as-dmitrovic-website/varijanta-3/
+
+Stranice koncepata se generišu sa `python3 scripts/generate-variants.py`.
+
 ## Šta je namerno ostavljeno
 
 - Cene nisu navedene jer nisu javno poznate.

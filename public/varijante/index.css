@@ -1,0 +1,47 @@
+@font-face {
+  font-family: Outfit;
+  src: url("../fonts/outfit-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Outfit;
+  src: url("../fonts/outfit-latin-ext-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+@font-face {
+  font-family: Outfit;
+  src: url("../fonts/outfit-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Outfit;
+  src: url("../fonts/outfit-latin-ext-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f7f4ea;
+  color: #10233f;
+  font: 400 1.125rem/1.5 Outfit, sans-serif;
+}
+.wrap { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 64px; }
+.logo { width: 140px; height: auto; }
+.eyebrow { color: #0c3d8c; font-weight: 600; margin: 22px 0 8px; }
+h1 { font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1; margin: 0 0 12px; }
+.lead { color: #3d5270; }
+.choices { list-style: none; padding: 0; display: grid; gap: 12px; }
+.choices a {
+  display: grid; gap: 6px; text-decoration: none; color: inherit;
+  background: white; border-radius: 18px; padding: 18px;
+  border: 1px solid #eadfba;
+  min-height: 88px;
+}
+.choices strong { font-size: 1.3rem; color: #0c3d8c; }
+.back { color: #0c3d8c; font-weight: 600; }
